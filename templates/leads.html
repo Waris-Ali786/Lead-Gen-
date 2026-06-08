@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Leads | LeadGen AI{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <div class="panel-head">
+        <div>
+            <p class="eyebrow">CRM</p>
+            <h1>{% if qualified_only %}Qualified Leads{% else %}All Leads{% endif %}</h1>
+        </div>
+        <div class="actions">
+            <a class="button" href="{{ url_for('qualify_all') }}">Qualify All</a>
+            <a class="button" href="{{ url_for('index') }}">Add Leads</a>
+        </div>
+    </div>
+
+    {% if leads %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Company</th>
+                    <th>Email</th>
+                    <th>Score</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for lead in leads %}
+                    <tr>
+                        <td>{{ lead.name or 'Unknown' }}</td>
+                        <td>{{ lead.company or '-' }}</td>
+                        <td>{{ lead.email or '-' }}</td>
+                        <td>{{ lead.score|round(0) }}</td>
+                        <td><span class="pill">{{ lead.status }}</span></td>
+                        <td class="row-actions">
+                            <a href="{{ url_for('qualify', lead_id=lead.id) }}">Qualify</a>
+                            <a href="{{ url_for('outreach', lead_id=lead.id) }}">Outreach</a>
+                            <a href="{{ url_for('booking', lead_id=lead.id) }}">Book</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No leads yet. Import a CSV or scrape an API from the dashboard.</p>
+    {% endif %}
+</section>
+{% endblock %}

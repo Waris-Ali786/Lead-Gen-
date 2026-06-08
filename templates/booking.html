@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Book Meeting | LeadGen AI{% endblock %}
+
+{% block content %}
+<section class="panel narrow">
+    <p class="eyebrow">Meeting booking</p>
+    <h1>{{ lead.name or 'Lead' }}</h1>
+    <p class="muted">{{ lead.company or 'Unknown company' }} · {{ lead.email or 'No email' }}</p>
+    <form method="post">
+        <label>Date</label>
+        <input type="date" name="date" required>
+        <label>Time</label>
+        <input type="time" name="time" required>
+        <button class="button primary" type="submit">Book Meeting</button>
+        <a class="button" href="{{ url_for('leads') }}">Back</a>
+    </form>
+</section>
+{% endblock %}

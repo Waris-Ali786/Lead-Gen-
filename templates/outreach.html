@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>✉️ Generate Outreach for {{ lead.name }}</h2>
+<p>Click the button below. AI (Groq) will write a personalized email and mark as sent (simulated).</p>
+<form method="POST">
+    <button type="submit" class="btn btn-success">Generate & Send (Simulated)</button>
+    <a href="/leads" class="btn btn-secondary">Cancel</a>
+</form>
+{% endblock %}

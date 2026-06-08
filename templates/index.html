@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | LeadGen AI{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">AI automation workspace</p>
+        <h1>Lead generation dashboard</h1>
+        <p class="muted">Scrape leads, qualify them with AI, generate outreach, and book meetings from one simple CRM flow.</p>
+    </div>
+    <a class="button primary" href="{{ url_for('leads') }}">View Leads</a>
+</section>
+
+<section class="stats">
+    <article>
+        <span>Total Leads</span>
+        <strong>{{ total }}</strong>
+    </article>
+    <article>
+        <span>Qualified</span>
+        <strong>{{ qualified }}</strong>
+    </article>
+    <article>
+        <span>Meetings</span>
+        <strong>{{ meetings }}</strong>
+    </article>
+</section>
+
+<section class="panel">
+    <div class="panel-head">
+        <h2>Add Leads</h2>
+        <a class="button" href="{{ url_for('qualify_all') }}">Qualify All</a>
+    </div>
+    <div class="grid two">
+        <form action="{{ url_for('scrape') }}" method="post">
+            <input type="hidden" name="source" value="api">
+            <label>API source URL</label>
+            <input name="api_url" placeholder="https://example.com/leads.json">
+            <button class="button primary" type="submit">Scrape API</button>
+        </form>
+        <form action="{{ url_for('scrape') }}" method="post" enctype="multipart/form-data">
+            <input type="hidden" name="source" value="csv">
+            <label>CSV import</label>
+            <input type="file" name="csv_file" accept=".csv">
+            <button class="button primary" type="submit">Import CSV</button>
+        </form>
+    </div>
+</section>
+
+<section class="panel">
+    <h2>Upcoming Follow-ups</h2>
+    {% if followups %}
+        <table>
+            <thead><tr><th>Lead ID</th><th>Scheduled</th><th>Status</th></tr></thead>
+            <tbody>
+                {% for item in followups %}
+                    <tr>
+                        <td>#{{ item.lead_id }}</td>
+                        <td>{{ item.scheduled_date.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ item.status }}</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">No pending follow-ups yet.</p>
+    {% endif %}
+</section>
+{% endblock %}
